@@ -12,49 +12,26 @@
   .day {border:1px solid #ccc; border-radius:6px; padding:20px; text-align:center; cursor:pointer; background:#fff; transition:all 0.2s ease;}
   .day:hover {transform:scale(1.05); background:#d1f7ff;}
   .day.today {background:#fffa9e; border:2px solid #ff9800; font-weight:bold;}
-  /* weekends tint */
   .calendar .day:nth-child(7n), .calendar .day:nth-child(7n+1) {background:#ffe6e6;}
-  /* month backgrounds */
-  body.jan {background:#e6f7ff;}
-  body.feb {background:#ffe6f7;}
-  body.mar {background:#e6ffe6;}
-  body.apr {background:#fffbe6;}
-  body.may {background:#f0e6ff;}
-  body.jun {background:#e6fff9;}
-  body.jul {background:#ffe6e6;}
-  body.aug {background:#fff0e6;}
-  body.sep {background:#e6f0ff;}
-  body.oct {background:#fff5e6;}
-  body.nov {background:#f9ffe6;}
-  body.dec {background:#e6f7ff;}
-  /* planner styles */
+  body.jan {background:#e6f7ff;} body.feb {background:#ffe6f7;} body.mar {background:#e6ffe6;}
+  body.apr {background:#fffbe6;} body.may {background:#f0e6ff;} body.jun {background:#e6fff9;}
+  body.jul {background:#ffe6e6;} body.aug {background:#fff0e6;} body.sep {background:#e6f0ff;}
+  body.oct {background:#fff5e6;} body.nov {background:#f9ffe6;} body.dec {background:#e6f7ff;}
   .planner-modal {position:fixed; top:0; left:0; width:100%; height:100%; background:white; overflow:auto; display:none; z-index:1000;}
   .planner-container {max-width:800px; margin:20px auto; background:#fff; padding:20px; border-radius:12px; box-shadow:0 4px 12px rgba(0,0,0,0.15);}
   h1 {text-align:center; margin-bottom:15px;}
   table {width:100%; border-collapse:collapse; margin-bottom:15px;}
-  th, td {padding:8px; text-align:center;}
-  th {background:#ffe0b3;}
-  tr:nth-child(even){background:#f9f9f9;}
-  input.task {width:90%; padding:6px;}
-  input.hours, input.minutes {width:60px; padding:6px;}
-  select.priority {padding:6px;}
+  th, td {padding:8px; text-align:center;} th {background:#ffe0b3;} tr:nth-child(even){background:#f9f9f9;}
+  input.task {width:90%; padding:6px;} input.hours, input.minutes {width:60px; padding:6px;} select.priority {padding:6px;}
   button {border:none; padding:8px 12px; border-radius:6px; cursor:pointer; font-weight:bold; color:white;}
-  .add-btn {background:#ff6ec7;}
-  .remove-btn {background:#ff5c5c;}
-  .save-btn {background:#4CAF50;}
-  .gen-btn {background:#2563eb;}
-  .export-btn {background:#9333ea;}
-  .close-btn {background:#ff5c5c; margin-bottom:10px;}
+  .add-btn {background:#ff6ec7;} .remove-btn {background:#ff5c5c;} .save-btn {background:#4CAF50;}
+  .gen-btn {background:#2563eb;} .export-btn {background:#9333ea;} .close-btn {background:#ff5c5c; margin-bottom:10px;}
   .planner {margin-top:15px; background:#fff; border-radius:8px; padding:10px; box-shadow:0 2px 6px rgba(0,0,0,0.1);}
   .entry {margin:6px 0; padding:8px; border-radius:6px; display:flex; justify-content:space-between;}
-  .study {background:#e6f2ff; border:1px solid #60a5fa;}
-  .work {background:#e6ffe6; border:1px solid #22c55e;}
-  .personal {background:#fff0f6; border:1px solid #ec4899;}
-  .break {background:#fff6e6; border:1px solid #f59e0b;}
-  .other {background:#f3e8ff; border:1px solid #a78bfa;}
-  .priority-high {border-left:6px solid red;}
-  .priority-medium {border-left:6px solid orange;}
-  .priority-low {border-left:6px solid green;}
+  .study {background:#e6f2ff; border:1px solid #60a5fa;} .work {background:#e6ffe6; border:1px solid #22c55e;}
+  .personal {background:#fff0f6; border:1px solid #ec4899;} .other {background:#f3e8ff; border:1px solid #a78bfa;}
+  .break {background:#fff; border:1px solid #ccc;} /* neutral breaks */
+  .priority-high {border-left:6px solid red;} .priority-medium {border-left:6px solid orange;} .priority-low {border-left:6px solid green;}
   .timeline {margin-top:20px; display:flex; height:40px; border:1px solid #ccc; border-radius:6px; overflow:hidden;}
   .block {height:100%; display:flex; align-items:center; justify-content:center; font-size:12px; color:#111; font-weight:bold;}
   .toggle {margin-top:10px; text-align:center;}
@@ -72,7 +49,6 @@
 </div>
 <div id="calendar" class="calendar"></div>
 
-<!-- Planner Modal -->
 <div id="plannerModal" class="planner-modal">
   <div class="planner-container">
     <button id="closePlanner" class="close-btn">Close</button>
@@ -82,9 +58,7 @@
       Day end: <input id="dayEnd" type="time" value="22:00">
     </div>
     <table id="todoTable">
-      <thead>
-        <tr><th>Task</th><th>Hours</th><th>Minutes</th><th>Priority</th><th></th></tr>
-      </thead>
+      <thead><tr><th>Task</th><th>Hours</th><th>Minutes</th><th>Priority</th><th></th></tr></thead>
       <tbody></tbody>
     </table>
     <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
@@ -94,9 +68,7 @@
       <button id="pdfBtn" class="export-btn">Export PDF</button>
       <button id="printBtn" class="export-btn">Print</button>
     </div>
-    <div class="toggle">
-      <label><input type="checkbox" id="reminderToggle" checked> Enable Reminders</label>
-    </div>
+    <div class="toggle"><label><input type="checkbox" id="reminderToggle" checked> Enable Reminders</label></div>
     <div id="planner" class="planner" style="display:none;"></div>
     <div id="timeline" class="timeline" style="display:none;"></div>
   </div>
@@ -107,58 +79,33 @@
 let currentDate = new Date();
 let selectedDateKey = null;
 
-// Calendar rendering
 function renderCalendar(date){
-  const calendar=document.getElementById('calendar');
-  calendar.innerHTML='';
-  const month=date.getMonth();
-  const year=date.getFullYear();
-
-  // set body class for month colour
+  const calendar=document.getElementById('calendar'); calendar.innerHTML='';
+  const month=date.getMonth(); const year=date.getFullYear();
   document.body.className=['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'][month];
-
   document.getElementById('monthYear').textContent=date.toLocaleString('default',{month:'long'})+' '+year;
-  const firstDay=new Date(year,month,1).getDay();
-  const daysInMonth=new Date(year,month+1,0).getDate();
-  for(let i=0;i<firstDay;i++){ 
-    const empty=document.createElement('div');
-    empty.className='day';
-    calendar.appendChild(empty); 
-  }
+  const firstDay=new Date(year,month,1).getDay(); const daysInMonth=new Date(year,month+1,0).getDate();
+  for(let i=0;i<firstDay;i++){ const empty=document.createElement('div'); empty.className='day'; calendar.appendChild(empty); }
   for(let d=1;d<=daysInMonth;d++){
-    const dayBox=document.createElement('div');
-    dayBox.className='day';
-    dayBox.textContent=d;
-    // highlight today
+    const dayBox=document.createElement('div'); dayBox.className='day'; dayBox.textContent=d;
     const today=new Date();
-    if(d===today.getDate() && month===today.getMonth() && year===today.getFullYear()){
-      dayBox.classList.add('today');
-    }
-    dayBox.addEventListener('click',()=>openPlanner(year,month,d));
-    calendar.appendChild(dayBox);
+    if(d===today.getDate() && month===today.getMonth() && year===today.getFullYear()){ dayBox.classList.add('today'); }
+    dayBox.addEventListener('click',()=>openPlanner(year,month,d)); calendar.appendChild(dayBox);
   }
 }
 
-// Open planner modal
 function openPlanner(year,month,day){
   selectedDateKey=`${year}-${month+1}-${day}`;
   document.getElementById('plannerTitle').textContent=`Planner for ${day}/${month+1}/${year}`;
   document.getElementById('plannerModal').style.display='block';
-  // clear old planner/timeline
-  document.getElementById('planner').style.display='none';
-  document.getElementById('planner').innerHTML='';
-  document.getElementById('timeline').style.display='none';
-  document.getElementById('timeline').innerHTML='';
-
+  document.getElementById('planner').style.display='none'; document.getElementById('planner').innerHTML='';
+  document.getElementById('timeline').style.display='none'; document.getElementById('timeline').innerHTML='';
   loadTasks();
 }
 
-// Add row
 function addRow(task='',hours='',minutes='',priority='Medium'){
-  const tbody=document.querySelector('#todoTable tbody');
-  const tr=document.createElement('tr');
-  tr.innerHTML=`
-    <td><input class="task" type="text" value="${task}" placeholder="Enter task"></td>
+  const tbody=document.querySelector('#todoTable tbody'); const tr=document.createElement('tr');
+  tr.innerHTML=`<td><input class="task" type="text" value="${task}" placeholder="Enter task"></td>
     <td><input class="hours" type="number" min="0" value="${hours}" placeholder="H"></td>
     <td><input class="minutes" type="number" min="0" max="59" value="${minutes}" placeholder="M"></td>
     <td>
@@ -230,8 +177,10 @@ function generatePlanner(){
   const dayStart=parseClockTime(document.getElementById('dayStart').value||'08:00');
   const dayEnd=parseClockTime(document.getElementById('dayEnd').value||'22:00');
   let current=dayStart;
+
+  // collect tasks
   const rows=document.querySelectorAll('#todoTable tbody tr');
-  const entries=[];
+  let tasks=[];
   rows.forEach(r=>{
     const name=r.querySelector('.task').value.trim();
     const h=parseInt(r.querySelector('.hours').value||'0',10);
@@ -239,31 +188,40 @@ function generatePlanner(){
     const dur=h*60+m;
     const priority=r.querySelector('.priority').value;
     if(name && dur>0){
-      if(current+dur<=dayEnd){
-        const cls=categoryClass(name);
-        entries.push({kind:cls,title:name,start:current,end:current+dur,priority});
-        current+=dur;
-        const br=breakForDuration(dur);
-        if(br>0 && current+br<=dayEnd){
-          entries.push({kind:'break',title:`Break (${br} min)`,start:current,end:current+br,priority:'Low'});
-          current+=br;
-        }
-      } else {
-        entries.push({kind:'other',title:`${name} (Pending)`,start:null,end:null,priority});
-      }
+      tasks.push({task:name,duration:dur,priority});
     }
   });
 
-  // Render list
+  // sort tasks by priority
+  const order={High:1,Medium:2,Low:3};
+  tasks.sort((a,b)=>order[a.priority]-order[b.priority]);
+
+  const entries=[];
+  tasks.forEach(t=>{
+    if(current+t.duration<=dayEnd){
+      const cls=categoryClass(t.task);
+      entries.push({kind:cls,title:t.task,start:current,end:current+t.duration,priority:t.priority});
+      current+=t.duration;
+      const br=breakForDuration(t.duration);
+      if(br>0 && current+br<=dayEnd){
+        entries.push({kind:'break',title:`Break (${br} min)`,start:current,end:current+br,priority:null});
+        current+=br;
+      }
+    } else {
+      entries.push({kind:'other',title:`${t.task} (Pending)`,start:null,end:null,priority:t.priority});
+    }
+  });
+
+  // render list
   entries.forEach(e=>{
     const ts=e.start!==null?`${format12Hour(e.start)}–${format12Hour(e.end)}`:'Not scheduled today';
     const div=document.createElement('div');
-    div.className=`entry ${e.kind} priority-${e.priority.toLowerCase()}`;
+    div.className=`entry ${e.kind}`+(e.priority?` priority-${e.priority.toLowerCase()}`:'');
     div.innerHTML=`<div>${e.title}</div><div>${ts}</div>`;
     plannerEl.appendChild(div);
   });
 
-  // Render timeline
+  // render timeline
   const span=Math.max(1,dayEnd-dayStart);
   entries.filter(e=>e.start!==null).forEach(e=>{
     const leftPct=((e.start-dayStart)/span)*100;
@@ -272,19 +230,24 @@ function generatePlanner(){
     block.className='block';
     block.style.marginLeft=leftPct+'%';
     block.style.width=widthPct+'%';
-    block.style.background=(
-      e.kind==='study'?'#e6f2ff':
-      e.kind==='work'?'#e6ffe6':
-      e.kind==='personal'?'#fff0f6':
-      e.kind==='break'?'#fff6e6':'#f3e8ff'
-    );
-    block.style.border=(
-      e.kind==='study'?'1px solid #60a5fa':
-      e.kind==='work'?'1px solid #22c55e':
-      e.kind==='personal'?'1px solid #ec4899':
-      e.kind==='break'?'1px solid #f59e0b':'1px solid #a78bfa'
-    );
-    block.textContent=e.kind==='break'?'Break':e.title;
+
+    if(e.kind==='break'){
+      block.style.background='#fff';
+      block.style.border='1px solid #ccc';
+      block.textContent='Break';
+    } else {
+      block.style.background=(
+        e.kind==='study'?'#e6f2ff':
+        e.kind==='work'?'#e6ffe6':
+        e.kind==='personal'?'#fff0f6':'#f3e8ff'
+      );
+      block.style.border=(
+        e.kind==='study'?'1px solid #60a5fa':
+        e.kind==='work'?'1px solid #22c55e':
+        e.kind==='personal'?'1px solid #ec4899':'1px solid #a78bfa'
+      );
+      block.textContent=e.title;
+    }
     timelineEl.appendChild(block);
   });
 
@@ -355,3 +318,4 @@ renderCalendar(currentDate);
 </script>
 </body>
 </html>
+
